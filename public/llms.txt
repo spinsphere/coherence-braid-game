@@ -7,6 +7,7 @@ Cohorts of a civilization are qubits drawn as pairs of worldlines. Braiding them
 ## Play and links
 
 - [Play in the browser](https://coherence-braid.spinsphere.xyz/): free, no sign-up, no external network access needed.
+- [Full text for LLMs](https://coherence-braid.spinsphere.xyz/llms-full.txt): description, levels, physics and credits in one file.
 - [Press kit](https://coherence-braid.spinsphere.xyz/press): description, screenshots and credits.
 - [itch.io page](https://wanderingconsciousness.itch.io/coherence-braid): jam submission build.
 - [Trailer on YouTube](https://youtu.be/B_tO41rcZ_4): 2:48 gameplay video.

@@ -1,0 +1,107 @@
+# COHERENCE: Braid
+
+> A free browser game about quantum braiding, made for the Global Quantum Game Jam 2026 (theme: quantum braiding) and published by Spinsphere, a New Zealand quantum technology company. "You do not build a civilization. You ask it questions, and you braid it."
+
+Cohorts of a civilization are qubits drawn as pairs of worldlines. Braiding them applies the Ising-anyon (Majorana) representation of the braid group, computed exactly on a density matrix; asking a question is a projective measurement, the only place randomness enters. Randomness comes first from Moth Quantum's engines (baked results with job provenance), then from the browser, and every draw is labelled on screen. Levels cover order effects, facts travelling along the braid, parity conservation and a CHSH Bell test.
+
+## Play and links
+
+- [Play in the browser](https://coherence-braid.spinsphere.xyz/): free, no sign-up, no external network access needed.
+- [Full text for LLMs](https://coherence-braid.spinsphere.xyz/llms-full.txt): description, levels, physics and credits in one file.
+- [Press kit](https://coherence-braid.spinsphere.xyz/press): description, screenshots and credits.
+- [itch.io page](https://wanderingconsciousness.itch.io/coherence-braid): jam submission build.
+- [Trailer on YouTube](https://youtu.be/B_tO41rcZ_4): 2:48 gameplay video.
+- [Source code on GitHub](https://github.com/spinsphere/coherence-braid-game): MIT licence; Next.js 15, TypeScript, Tailwind, hand-written dependency-free quantum simulator (`src/sim/`), procedural SVG art.
+- [Global Quantum Game Jam 2026](https://itch.io/jam/quantum-game-jam-2026)
+- [Spinsphere announcement](https://spinsphere.xyz/2026/09/30/coherence-braid-quantum-game-jam/)
+
+## Physics, briefly
+
+- Braid generators: σ₂ⱼ₋₁ = exp(−iπ/4·Zⱼ), σ₂ⱼ = exp(−iπ/4·XⱼXⱼ₊₁); Yang–Baxter, far commutation and non-commutation are tested.
+- Coherence is Tr(ρ²); deprivation dephases cohorts each season.
+- Braiding conserves parity, so no cohort becomes certain of an X answer by braiding alone from the founding state.
+- CHSH settings are X, Y and (X±Y)/√2, because braided correlations live in the X–Y plane.
+
+## Made by
+
+- Design and development: soliax (Wandering Consciousness), https://x.com/WanderingIshiki
+- Publisher: [Spinsphere](https://spinsphere.xyz/) ([llms.txt](https://spinsphere.xyz/llms.txt)). Related: [Quagmire Space](https://quagmire.space/) (learning and playing with quantum), [Kaysec](https://kaysec.spinsphere.xyz/) (post-quantum cryptography), [Informaq](https://informaq.org/) and [Informaq Observer](https://informaq.observer/).
+---
+
+# COHERENCE: Braid, full text
+
+Source: https://coherence-braid.spinsphere.xyz/ (game), https://coherence-braid.spinsphere.xyz/press (press kit), https://github.com/spinsphere/coherence-braid-game (code).
+
+## Description
+
+You do not build a civilization. You ask it questions, and you braid it. Your people are cohorts, drawn as pairs of worldlines running upward through time. Braiding two worldlines (crossing one over the other) changes what the people are without anyone deciding anything: it is protected, reversible, and, because the braid group is non-commutative, the order of crossings matters. Asking a question forces a cohort to take a definite stance: it creates a fact that did not exist before, and it costs coherence. Some questions cannot both be answered sharply. The questions you never ask keep interfering. Your only master statistic is coherence, whether your society is still one thing. Lose it and the civilization collapses; only its myths survive into the next level. Late in the game, two civilizations can prove their alliance is real with a Bell test that no amount of prior coordination can fake. That is the Federation.
+
+Nine levels, about twenty minutes. Plays in the browser on a phone or a desktop. A short tutorial opens the game; every level has Help, a Map of the whole journey, and a Stuck? button that explains the next move and will make it for you if you like.
+
+## How it relates to quantum physics
+
+Every cohort is a qubit and the civilization is a density matrix, simulated exactly. Asking a question is a projective measurement in the Z or X basis; the two questions of each pair are incompatible observables, so a sharp answer to one widens the other, and asking in a different order gives different statistics (level 1 shows you the order you did not choose). Coherence is the purity Tr(ρ²). Deprivation is a dephasing channel. The Federation level runs a CHSH Bell test, exact and sampled, and shows Moth Quantum's own CHSH witness beside it. The Born rule is the only randomness in the game; the first outcome of each session comes from a qubit measured on Moth Quantum's coin-toss engine, and every later one is labelled honestly as classical.
+
+## How it relates to the theme
+
+The braid is the game's verb. Crossings are the generators of the braid group in its Ising-anyon (Majorana) representation: an internal crossing is exp(−iπ/4·Z), an exchange is exp(−iπ/4·XX), an under-crossing is the inverse. They satisfy the braid relations, they never lower coherence (topological protection as a rule), and they do not commute, which is why level 3 asks you to find the right order and level 8 punishes doing the ritual after the exchange. The diagram on screen is the actual braid word of your civilization, and you can eject it as an OpenQASM 3 circuit.
+
+## Levels
+
+1. **The River**: Order effects
+2. **The Crossing**: Braiding makes facts travel
+3. **Order**: The braid group does not commute
+4. **Ownership and Obligation**: Incompatible questions
+5. **The Unasked**: Interference
+6. **Care**: Deprivation is decoherence
+7. **Suppression**: Hidden decoherence
+8. **The Federation**: A Bell test
+9. **Deep Time**: Sandbox
+
+## Physics notes
+
+- σ₂ⱼ₋₁ = exp(−iπ/4·Zⱼ), σ₂ⱼ = exp(−iπ/4·XⱼXⱼ₊₁). Yang–Baxter, far
+  commutation and non-commutation are tested.
+- Coherence = Tr(ρ²). Deprivation d dephases with probability d/4 per season.
+- Braiding conserves parity, so no cohort becomes certain of an X answer by
+  braiding alone from the founding state. Levels 2, 3 and 5 turn on this.
+- CHSH settings are X, Y and (X±Y)/√2 because braided correlations live in the
+  X–Y plane; the Z/X textbook settings read zero for every reachable state.
+
+## How it is built
+
+- Next.js 15 (App Router), TypeScript, Tailwind. No game engine, no external fonts, no runtime network access. All art is procedural SVG.
+- A five-page tutorial before the first level, a Help panel per level, a Stuck? button that explains the next move and can play it for you, and a Map overlay of the whole journey.
+- Simulator: `src/sim/`, hand-written, dependency-free and tested (braid relations, Born statistics, CHSH, QASM, and a full playthrough of every level by the Stuck? solver).
+- The braid on screen can be exported as an OpenQASM 3 circuit.
+- MIT licence.
+
+## Credits
+
+**COHERENCE: Braid** was built for the Global Quantum Game Jam 2026.
+
+### Design & Development
+
+- **soliax** (Wandering Consciousness)
+- Twitter/X: https://x.com/WanderingIshiki
+- Source: https://github.com/spinsphere/coherence-braid-game
+
+### Quantum randomness and witnesses
+
+- **Moth Quantum** (https://mothquantum.com), engines run on the platform emulator on 2026-09-26:
+  - `coin-toss-v1` v1.0.15, job `5ad6bf88-5167-4099-bd17-e457e059fb0b` (1024 shots: 515 heads, 509 tails)
+  - `comet-qrng-v1` v1.0.0, job `6dd52104-4110-4160-a6ea-e7dccc0641e0` (120 000 raw Born-rule bits, CHSH witness S = 2.8186, entropy certificate; zero extractable bytes on the emulator)
+  - `labyrinth-v1`, job `df376f7a-5303-4b14-9f0d-b3e3d67cbc07` (1×5 ZZ-correlated graph with one wall)
+  - Full records: `public/moth/*.json`, `public/moth/provenance.json`
+
+### Ideas
+
+- Jerome R. Busemeyer and Peter D. Bruza, *Quantum Models of Cognition and Decision* (Cambridge University Press, 2012): order effects, incompatibility and interference in judgement.
+- Radek Trnka and Radmila Lorencová, *Quantum Anthropology: Man, Cultures, and Groups in a Quantum Perspective* (Charles University, Karolinum Press, 2016): coherence, inner dynamics and mythemes, used here as analogy.
+- The Ising-anyon / Majorana representation of the braid group from topological quantum computing (Kitaev; Nayak, Simon, Stern, Freedman and Das Sarma, *Non-Abelian anyons and topological quantum computation*, Rev. Mod. Phys. 80, 1083 (2008)).
+- The larger design document *COHERENCE: a civilization in superposition*, of which this is the jam-sized slice.
+
+### Craft
+
+- Every visual is procedural SVG and CSS written for this game. The entity silhouettes are abstract shapes and depict no person, film or product.
+- Next.js, React, Tailwind CSS, Vitest and Playwright (screenshots only).
