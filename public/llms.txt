@@ -1,0 +1,27 @@
+# COHERENCE: Braid
+
+> A free browser game about quantum braiding, made for the Global Quantum Game Jam 2026 (theme: quantum braiding) and published by Spinsphere, a New Zealand quantum technology company. "You do not build a civilization. You ask it questions, and you braid it."
+
+Cohorts of a civilization are qubits drawn as pairs of worldlines. Braiding them applies the Ising-anyon (Majorana) representation of the braid group, computed exactly on a density matrix; asking a question is a projective measurement, the only place randomness enters. Randomness comes first from Moth Quantum's engines (baked results with job provenance), then from the browser, and every draw is labelled on screen. Levels cover order effects, facts travelling along the braid, parity conservation and a CHSH Bell test.
+
+## Play and links
+
+- [Play in the browser](https://coherence-braid.spinsphere.xyz/): free, no sign-up, no external network access needed.
+- [Press kit](https://coherence-braid.spinsphere.xyz/press): description, screenshots and credits.
+- [itch.io page](https://wanderingconsciousness.itch.io/coherence-braid): jam submission build.
+- [Trailer on YouTube](https://youtu.be/B_tO41rcZ_4): 2:48 gameplay video.
+- [Source code on GitHub](https://github.com/spinsphere/coherence-braid-game): MIT licence; Next.js 15, TypeScript, Tailwind, hand-written dependency-free quantum simulator (`src/sim/`), procedural SVG art.
+- [Global Quantum Game Jam 2026](https://itch.io/jam/quantum-game-jam-2026)
+- [Spinsphere announcement](https://spinsphere.xyz/2026/09/30/coherence-braid-quantum-game-jam/)
+
+## Physics, briefly
+
+- Braid generators: σ₂ⱼ₋₁ = exp(−iπ/4·Zⱼ), σ₂ⱼ = exp(−iπ/4·XⱼXⱼ₊₁); Yang–Baxter, far commutation and non-commutation are tested.
+- Coherence is Tr(ρ²); deprivation dephases cohorts each season.
+- Braiding conserves parity, so no cohort becomes certain of an X answer by braiding alone from the founding state.
+- CHSH settings are X, Y and (X±Y)/√2, because braided correlations live in the X–Y plane.
+
+## Made by
+
+- Design and development: soliax (Wandering Consciousness), https://x.com/WanderingIshiki
+- Publisher: [Spinsphere](https://spinsphere.xyz/) ([llms.txt](https://spinsphere.xyz/llms.txt)). Related: [Quagmire Space](https://quagmire.space/) (learning and playing with quantum), [Kaysec](https://kaysec.spinsphere.xyz/) (post-quantum cryptography), [Informaq](https://informaq.org/) and [Informaq Observer](https://informaq.observer/).
