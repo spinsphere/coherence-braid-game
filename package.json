@@ -16,7 +16,7 @@
     "press": "node scripts/render-press.mjs"
   },
   "dependencies": {
-    "next": "15.5.26",
+    "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
@@ -28,7 +28,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.1.1",
     "eslint": "^9",
-    "eslint-config-next": "15.5.26",
+    "eslint-config-next": "15.5.31",
     "playwright": "^1.63.0",
     "tailwindcss": "^4",
     "typescript": "^5",
